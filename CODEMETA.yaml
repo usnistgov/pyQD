@@ -37,8 +37,8 @@ categories:
   # - visualization
 
 themes:
-  - Information Technology
-    - Data and informatics
+  # - Information Technology
+  #   - Data and informatics
   # - Advanced communications
   #     - Optical communications
   #     - Quantum communications
@@ -242,7 +242,8 @@ themes:
   #     - Time and frequency metrology
   #     - Weights and measures
   #
-  # - Nanotechnology
+  - Nanotechnology
+      - Nanophotonics
   #     - Nanobiotechnology
   #     - Nanochemistry
   #     - Nanoelectronics
@@ -254,7 +255,6 @@ themes:
   #     - Nanomaterials
   #     - Nanomechanics
   #     - Nanometrology
-  #     - Nanophotonics
   #     - Nanophysics
   #     - Nanoplasmonics
   #
@@ -268,17 +268,16 @@ themes:
   #     - Best practices
   #     - Leadership development
   #
-  # - Physics
-  #     - Atomic, molecular and quantum
-  #     - Biological physics
-  #     - Condensed matter
+  - Physics
+      - Atomic, molecular and quantum
+      - Condensed matter
+      - Optical physics
+      - Spectroscopy
   #     - Electron physics
   #     - Magnetics
   #     - Nuclear physics
-  #     - Optical physics
   #     - Quantum information science
   #     - Radiation
-  #     - Spectroscopy
   #     - Thermodynamics
   #     - Time and frequency
   #
