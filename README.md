@@ -28,4 +28,5 @@ If you use this software in your research, please cite the following paper: [pap
 **Software DOI:** [Insert DOI provided by NIST Library/NPS here]
 
 ## Contact
-**NIST Point of Contact:** [Marcelo Davanco] ([marcelo.davanco@nist.gov])
+**PI:** Marcelo Davanco (marcelo.davanco@nist.gov)
+**Primary Developer:** Will Eshbaugh (william.eshbaugh@nist.gov | wge00001@mix.wvu.edu)
