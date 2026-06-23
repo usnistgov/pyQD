@@ -1,7 +1,7 @@
 # pyQD
 
 ## Description
-A Python package for laboratory instrument control to perform automated localization and spectroscopy of quantum emitters.
+A Python package for laboratory instrument control to perform automated localization and spectroscopy of quantum emitters. A complimentary data analysis package can be found here: https://github.com/usnistgov/QEPKit.
 <!-- [A brief 2-3 sentence description of what the software does and how it relates to the research paper.] -->
 
 ## Disclaimer
