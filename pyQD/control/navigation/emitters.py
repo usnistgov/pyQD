@@ -467,7 +467,7 @@ class EmitterNavigator:
         tolerance_px: float = 1,
         n_iters: int = 10,
         step_exposure: float = 50,
-        laser_power: float = 0.5,
+        laser_power: float = 1,
         debug: bool = False
     ) -> Dict:
         """

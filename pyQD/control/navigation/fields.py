@@ -445,7 +445,7 @@ class FieldNavigator:
             label_fn = lambda i,j: f"X{i}Y{j}"
         elif naming=='excel':
             # excel format, letter=col, number=row
-            label_fn = lambda i,j: f"{chr(ord('A')+j)}{i+1}"
+            label_fn = lambda i,j: f"{chr(ord('A')+j)}{i}" # start at 0
 
         # create coordinate dictionary
         field_coords = {}

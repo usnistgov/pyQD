@@ -14,6 +14,7 @@ from .config import (
     SaveConfig
 )
 
+import re
 import json
 import numpy as np
 import pandas as pd
@@ -150,22 +151,41 @@ class Experiment:
             # print(f"Skipping emitter: {emitter_id}, {nav_results['distance_px']}px away with {nav_results['confidence']*100:0.1f}% confidence")
 
         bpf = self.imager.filter.current
-        bpf_center = int(bpf.strip('nm'))
+        # bpf_center = int(bpf.strip('nm'))
+        # a more appropriate way to convert BPF name to usable number (just grab numerical digits? assuming a name like "LP900nm" or "BPF780nm")
+        match = re.search(r'\d+', bpf)
+        if match:
+            bpf_center = float(match.group())
+        else:
+            raise ValueError('Could not convert filter name to valid center wavelength.')
+
+
         ### POWER SERIES ###
         if self.power_series_cfg is not None:
-            # pre-sweep to determine best center wavelength
+
+            # pre-sweep to determine best center wavelength, use either the given wavelength or fallback to BPF center for starting scan
             if self.power_series_cfg.wavelength_mode == 'auto':
                 # TODO: make configurable?
+                if self.power_series_cfg.wavelength_nm is not None:
+                    start_wvl = self.power_series_cfg.wavelength_nm
+                else:
+                    start_wvl = bpf_center
                 center_wvl = self.spectrometer.auto_center(
-                    center_nm = bpf_center,
+                    center_nm = start_wvl,
                     span_nm = 10,
                     step_nm = 5,
                     time_ms = 100,
                     power_uW = 1
                 )
+
             # or set wvl based on bpf center
             elif self.power_series_cfg.wavelength_mode == 'bpf':
                 center_wvl = bpf_center
+
+            # elif self.power_series_cfg.wavelength_mode == 'step_n_glue':
+            #     # have some logic to handle this?
+            #     pass
+
             # fallback default?
             else:
                 center_wvl = self.power_series_cfg.wavelength_nm
@@ -181,7 +201,8 @@ class Experiment:
                 power_series = self.spectrometer.power_series(
                     powers = self.power_series_cfg.powers,
                     time_ms = self.power_series_cfg.integration_time,
-                    wavelength_nm = center_wvl
+                    wavelength_nm = center_wvl,
+                    power_scale = self.power_series_cfg.power_scale     # accounting for BS or other losses
                 )
                 if self.source_meter is not None:
                     self.source_meter.output_off()

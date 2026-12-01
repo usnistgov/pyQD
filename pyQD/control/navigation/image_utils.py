@@ -64,7 +64,6 @@ def displacement_to_steps(dx:float, dy:float, amp:float, max_step:int=200, k_nom
     # linear scaling: nominal at amp=45?
     # 0.4 worked well for E107
     k_nominal = 0.4     # empirically determined, tuned to arrive quick but avoid oscillating around target
-    
     # 0.6 test for E102, 0.4 for E107
     # k_nominal = 0.6
     k = k_nominal * (45/amp)

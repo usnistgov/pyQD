@@ -123,7 +123,7 @@ class Spectrometer:
         glued_df.reset_index(drop=True, inplace=True)
         return glued_df
 
-    def power_series(self, powers:Iterable, time_ms:float, wavelength_nm:float) -> pd.DataFrame:
+    def power_series(self, powers:Iterable, time_ms:float=1.0, wavelength_nm:float=780, power_scale: float=1.0) -> pd.DataFrame:
         """ Acquires spectrum for all powers provided. """
         all_data = []
         for p in powers:
@@ -132,6 +132,7 @@ class Spectrometer:
             df['power_uW'] = self.pm.measure_power(n=5, delay_s=0)*1e6
             all_data.append(df)
         df = pd.concat(all_data)
+        df['power_uW'] = df['power_uW']*power_scale
         return df
     
     def polarization_series(self, hwp_angles:Iterable, time_ms:float, wavelength_nm:float) -> pd.DataFrame:

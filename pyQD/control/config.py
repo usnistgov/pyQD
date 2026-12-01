@@ -37,6 +37,7 @@ class PowerSeriesConfig:
     integration_time: float
     wavelength_mode: str = "auto"   # or "fixed"
     wavelength_nm: float = None     # required for fixed mode
+    power_scale: float = 1.0        # e.g., if BS in path means power at sample is actually half of the PM readout
 
 @dataclass
 class PolarizationSeriesConfig:

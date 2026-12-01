@@ -265,16 +265,16 @@ class ANC350(StickSlipStageBase, EncodedStageMixin):
 
         # # GOOD FOR E102
         if dist_px > 100:
-            V, f = 60, 100
+           V, f = 60, 100
         elif dist_px > 50:
-            V, f = 60, 50
+           V, f = 60, 50
         elif dist_px > 2:
-            V, f = 45, 50
+           V, f = 45, 50
         else:
-            V, f = 30, 30
+           V, f = 30, 30
         for ax in ['x', 'y']:
-            self.set_amplitude(ax, V)
-            self.set_frequency(ax, f)
+           self.set_amplitude(ax, V)
+           self.set_frequency(ax, f)
         return V, f
 
         # GOOD FOR E107
