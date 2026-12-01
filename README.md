@@ -13,15 +13,15 @@ The mention of specific commercial products or organizations does not imply endo
 ## Status: Maintenance Mode
 This repository is primarily a snapshot of the software used for the associated publication. It is in maintenance mode, meaning it is not under active development for new features, but occasional updates or critical bug fixes may be pushed intermittently.
 
-<!-- ## Installation & Usage (TBD)
-* **Prerequisites:** [e.g., Python 3.10+, MATLAB, etc.]
-* **Setup:** [e.g., pip install -r requirements.txt]
-* **Running:** [e.g., python main.py]
--->
+## Installation & Usage
+
+This repository is intended to serve as a template, reference, and guide for implementing and operating automated experiments. It is structured for users to integrate their own hardware backends rather than functioning as a "plug-and-play" Python package.
+
+An example tutorial notebook is provided in `docs/` to demonstrate typical operation. Explicit installation instructions are intentionally omitted, as hardware-specific dependencies and instrument drivers vary by lab setup and may conflict across environments.
 
 ## Citation
 
-If you use this software in your research, please cite the following paper:
+If you use or modify this software in your research, please cite the following paper:
 
 > Eshbaugh, W., Chanana, A., Perez, E., et al. Automated vector-scanning spectroscopy for large-scale characterization of single quantum emitters. *Optica*, 13(12), 2540–2548. (2026). https://doi.org/10.1364/OPTICA.609587
 
